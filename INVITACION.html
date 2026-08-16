@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invitación Bautizo / </title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --rosa-texto: #D5839B;
+            --rosa-boton: #D57A9E;
+            --dorado: #C39B57;
+            --lila-pastel: #E8D5F0;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #1a1a1a; /* Fondo oscuro fuera de la invitación para que resalte más */
+            font-family: 'Quicksand', sans-serif;
+            display: flex;
+            justify-content: center;
+        }
+
+        .invitation-card {
+            max-width: 450px;
+            width: 100%;
+            
+            /* =========================================
+               🖼️ TU FONDO PERSONALIZADO AQUÍ 🖼️
+               ========================================= */
+            background-color: #FDFBF7; /* Color por si la imagen tarda en cargar */
+            background-image: url('fondo_invitacion.jpg'); /* Cambia 'fondo_invitacion.jpg' por tu imagen */
+            background-size: center
+            ; /* Hace que la imagen cubra todo el espacio */
+            background-position: center  top; /* Centra la imagen */
+            background-repeat: no-repeat;
+            
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            padding-bottom: 40px;
+        }
+
+        /* =========================================
+           🌸 MARCO FLORAL COMPLETO (TIPO CUADRO) 🌸
+           ========================================= */
+        .marco-floral {
+            position: absolute;
+            top: 0;
+            left:-250px;
+            width: 85%;
+            height: 20%;
+            z-index: 2; /* Por encima del fondo, por debajo del texto */
+            pointer-events: none; /* ¡Súper importante para no bloquear los clics! */
+            object-fit: fill; /* Hace que el marco se estire para cubrir toda la tarjeta */
+        }
+        /* PNG decorativo que va encima de la foto (hojas/flores circulares) */
+        .decoracion-circular {
+            position: absolute;
+            top: -20px; /* Ajusta estos números dependiendo de qué tan grande sea tu PNG */
+            left: -20px;
+            width: 120px; /* Debe ser más grande que la foto para que la rodee */
+            height: 80px;
+            z-index: 4; /* Queda por encima de la foto de la bebé */
+            pointer-events: none;
+        }
+
+        .foto-container {
+            width: 150px; /* Un poco más pequeña para que encaje en la decoración */
+            height: 150px;
+            border-radius: 50%;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(195, 155, 87, 0.4);
+            background-color: white;
+            position: relative;
+            z-index: 3;
+            /* Nota: Quité el 'border: 5px solid' para que el PNG circular sea el único marco, 
+               pero puedes agregarlo si también quieres el borde dorado */
+        }
+
+        .foto-container img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* ✨ BOLITAS MÁGICAS EN LOS BORDES ✨ */
+        .particulas-container { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+        .bolita { position: absolute; border-radius: 50%; opacity: 0; animation: flotar 4s infinite ease-in-out; }
+        
+        .b1 { width: 8px; height: 8px; background: var(--dorado); left: 5%; top: 80%; animation-duration: 5s; animation-delay: 0s; }
+        .b3 { width: 6px; height: 6px; background: var(--dorado); left: 8%; top: 15%; animation-duration: 4s; animation-delay: 2s; }
+        .b5 { width: 7px; height: 7px; background: rgba(195, 155, 87, 0.6); left: 12%; top: 40%; animation-duration: 5.5s; animation-delay: 1.5s; }
+        .b7 { width: 9px; height: 9px; background: var(--dorado); left: 3%; top: 60%; animation-duration: 6.5s; animation-delay: 2.5s; }
+        .b9 { width: 10px; height: 10px; background: var(--lila-pastel); left: 10%; top: 30%; animation-duration: 6s; animation-delay: 1s; }
+        .b11 { width: 7px; height: 7px; background: var(--lila-pastel); left: 4%; top: 90%; animation-duration: 4.5s; animation-delay: 0.5s; }
+        .b13 { width: 12px; height: 12px; background: var(--lila-pastel); left: 2%; top: 50%; animation-duration: 7s; animation-delay: 3s; }
+
+        .b2 { width: 12px; height: 12px; background: var(--rosa-texto); left: 90%; top: 75%; animation-duration: 6s; animation-delay: 1s; }
+        .b4 { width: 10px; height: 10px; background: rgba(213, 131, 155, 0.5); left: 85%; top: 20%; animation-duration: 7s; animation-delay: 0.5s; }
+        .b6 { width: 15px; height: 15px; background: rgba(213, 131, 155, 0.3); left: 95%; top: 10%; animation-duration: 8s; animation-delay: 0s; }
+        .b8 { width: 5px; height: 5px; background: var(--rosa-texto); left: 88%; top: 55%; animation-duration: 4.5s; animation-delay: 1s; }
+        .b10 { width: 11px; height: 11px; background: var(--lila-pastel); left: 93%; top: 35%; animation-duration: 5.5s; animation-delay: 2s; }
+        .b12 { width: 8px; height: 8px; background: var(--lila-pastel); left: 96%; top: 85%; animation-duration: 5s; animation-delay: 1.5s; }
+        .b14 { width: 14px; height: 14px; background: var(--lila-pastel); left: 87%; top: 45%; animation-duration: 6.5s; animation-delay: 0.2s; }
+
+        @keyframes flotar { 0% { transform: translateY(0) scale(0.5); opacity: 0; } 50% { opacity: 0.7; } 100% { transform: translateY(-100px) scale(1.2); opacity: 0; } }
+
+        /* --- CONTENIDO PRINCIPAL --- */
+        .header-section, .middle-section, .galeria-container, .fecha-container, .lugares-container, .botones-container { position: relative; z-index: 1; }
+
+        /* MÚSICA */
+        .btn-musica { position: fixed; bottom: 20px; right: 20px; background-color: var(--dorado); color: white; border: none; border-radius: 50px; padding: 12px 20px; font-family: 'Quicksand', sans-serif; font-weight: 700; cursor: pointer; z-index: 100; box-shadow: 0 4px 10px rgba(0,0,0,0.2); animation: pulse 2s infinite; }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+
+        /* ENCABEZADO */
+        .header-section { display: flex; justify-content: space-between; align-items: flex-start; padding: 20px; }
+        .titulo-evento { font-family: 'Dancing Script', cursive; font-size: 2.8rem; color: var(--rosa-texto); margin-top: 40px; margin-left: 3cap; text-shadow: 1px 1px 2px rgba(255,255,255,0.8); }
+        .foto-container { width: 160px; height: 160px; border-radius: 50%; border: 5px solid var(--dorado); overflow: hidden; box-shadow: 0 5px 15px rgba(195, 155, 87, 0.4); margin-top: 10px; background-color: white; z-index: 3; position: relative;}
+        .foto-container img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* CONEJITO Y NOMBRE */
+        .middle-section { text-align: center; margin-top: 35px; padding: 0 20px; position: relative; }
+        .conejito-img { position: absolute; left: 84px; top: -70px; width: 80px; animation: saltito 3.5s infinite ease-in-out; }
+        @keyframes saltito { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+        .nombre { font-family: 'Dancing Script', cursive; font-size: 2.5rem; color: var(--dorado); margin: 10px auto; text-align: center; line-height: 1.1; text-shadow: 2px 2px 4px rgba(255,255,255,0.9); }
+        .frase { color: var(--rosa-texto); font-style: italic; font-weight: 700; font-size: 1.1rem; margin: 15px 30px 25px 30px; line-height: 1.4; text-shadow: 1px 1px 3px rgba(255,255,255,0.8); }
+
+        /* GALERÍA */
+        .galeria-container { padding: 0 30px; margin-bottom: 30px; text-align: center; }
+        .titulo-galeria { font-family: 'Dancing Script', cursive; font-size: 2rem; color: var(--rosa-texto); margin: 0 0 15px 0; text-shadow: 1px 1px 2px rgba(255,255,255,0.8); }
+        .galeria-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; }
+        .foto-galeria { background-color: white; padding: 6px; border-radius: 8px; border: 2px dashed var(--dorado); box-shadow: 0 5px 15px rgba(0,0,0,0.08); transition: transform 0.3s ease, z-index 0.3s; position: relative; }
+        .foto-galeria img { width: 100%; height: 130px; object-fit: cover; border-radius: 4px; }
+        .galeria-grid .foto-galeria:nth-child(odd) { transform: rotate(-3deg); }
+        .galeria-grid .foto-galeria:nth-child(even) { transform: rotate(3deg); }
+        .galeria-grid .foto-galeria:hover { transform: scale(1.1) rotate(0deg); z-index: 10; }
+
+        /* FECHA */
+        .fecha-container { text-align: center; margin: 30px 0; background: rgba(255,255,255,0.7); padding: 15px; border-radius: 20px; margin-left: 20px; margin-right: 20px;}
+        .fecha-dia { color: var(--dorado); font-weight: 700; letter-spacing: 3px; font-size: 1rem; }
+        .fecha-numeros { color: var(--rosa-texto); font-size: 1.4rem; font-weight: 700; letter-spacing: 4px; margin-top: 10px; }
+        .separador { color: var(--dorado); margin: 0 10px; }
+
+        /* LUGARES */
+        .lugares-container { display: flex; flex-direction: column; gap: 20px; align-items: center; margin-bottom: 30px; padding: 0 20px; }
+        .lugar-card { background-color: rgba(255, 255, 255, 0.85); backdrop-filter: blur(5px); border: 2px dashed var(--dorado); border-radius: 15px; padding: 15px; width: 85%; text-align: center; text-decoration: none; display: block; box-shadow: 0 4px 10px rgba(0,0,0,0.05); transition: transform 0.2s; }
+        .lugar-card:hover { transform: scale(1.02); background-color: #FFF9F5; }
+        .icono-lugar { font-size: 2.2rem; margin-bottom: 5px; }
+        .lugar-titulo { font-family: 'Dancing Script', cursive; font-size: 2.2rem; color: var(--dorado); margin: 0; }
+        .lugar-texto { color: var(--rosa-texto); font-size: 0.9rem; margin: 4px 0; font-weight: 700; letter-spacing: 1px; }
+        .click-hint { display: inline-block; font-size: 0.75rem; color: white; background: var(--dorado); padding: 4px 12px; border-radius: 15px; margin-top: 10px; font-weight: bold; }
+
+        /* BOTONES */
+        .botones-container { display: flex; flex-direction: column; align-items: center; gap: 15px; padding: 0 20px 30px 20px; }
+        .btn-principal { background-color: var(--rosa-boton); color: white; text-decoration: none; padding: 15px 30px; border-radius: 30px; font-weight: 700; font-size: 1.1rem; letter-spacing: 1px; width: 80%; text-align: center; box-shadow: 0 5px 15px rgba(213, 122, 158, 0.4); display: flex; justify-content: center; align-items: center; gap: 10px; }
+        .btn-onedrive { background-color: var(--dorado); box-shadow: 0 5px 15px rgba(195, 155, 87, 0.4); }
+    </style>
+</head>
+<body>
+
+    <audio id="miMusica" loop>
+        <source src="cancion.mp3" type="audio/mpeg">
+    </audio>
+    <button class="btn-musica" onclick="toggleMusica()" id="btnPlay">🎵 Activar Música</button>
+
+    <div class="invitation-card">
+        
+       <!-- 🌸 MARCO FLORAL COMPLETO PNG AQUÍ 🌸 -->
+        <!-- Usa un PNG transparente del tamaño de toda la pantalla (como tu referencia) -->
+        <img src="tu_marco_completo.png" class="marco-floral" alt="Marco floral">
+
+        <!-- BOLITAS MÁGICAS (Déjalas donde estaban) -->
+        <div class="particulas-container"> ... </div>
+
+        <!-- ENCABEZADO -->
+        <div class="header-section">
+            <div class="titulo-evento">Mi Bautizo</div>
+            
+            <!-- NUEVO CONTENEDOR CON LA DECORACIÓN CIRCULAR -->
+            <div class="foto-wrapper">
+                
+                <!-- PON AQUÍ TU PNG DEL MARCO CIRCULAR (FLORES REDONDAS) -->
+                <img src="tu_marco_circular.png" class="decoracion-circular" alt="Decoración circular">
+                
+                <div class="foto-container">
+                    <img src="foto_victoria_principal.jpg" alt="Foto Principal">
+                </div>
+                
+            </div>
+        </div>
+        <!-- CONEJITO Y NOMBRE -->
+        <div class="middle-section">
+            <img src="conejito.png" alt="Conejito" class="conejito-img">
+            
+            <h1 class="nombre">Victoria</h1>
+            
+            <p class="frase">Hoy mi pequeño corazón recibe a Dios con amor y alegría.<br>Que su luz ilumine siempre mi camino,<br>que sus manos me protejan y que su amor me acompañe toda la vida.</p>
+        </div>
+
+        <!-- GALERÍA -->
+        <div class="galeria-container">
+            <h2 class="titulo-galeria">Mis Recuerdos</h2>
+            <div class="galeria-grid">
+                <div class="foto-galeria"><img src="galeria1.jpg" alt="Foto Victoria 1"></div>
+                <div class="foto-galeria"><img src="galeria2.jpg" alt="Foto Victoria 2"></div>
+                <div class="foto-galeria"><img src="galeria3.jpg" alt="Foto Victoria 3"></div>
+                <div class="foto-galeria"><img src="galeria4.jpg" alt="Foto Victoria 4"></div>
+                <div class="foto-galeria"><img src="galeria5.jpg" alt="Foto Victoria 5"></div>
+                <div class="foto-galeria"><img src="galeria6.jpg" alt="Foto Victoria 6"></div>
+            </div>
+        </div>
+
+        <!-- FECHA -->
+        <div class="fecha-container">
+            <div class="fecha-dia">EL DÍA SÁBADO</div>
+            <div class="fecha-numeros">SEPTIEMBRE <span class="separador">|</span> 14 <span class="separador">|</span> 2026</div>
+        </div>
+
+ <!-- LUGARES CON MAPA INCRUSTADO CORREGIDO -->
+        <div class="lugares-container">
+            
+            <!-- TARJETA DE LA MISA -->
+            <div class="lugar-card">
+                <svg class="icono-svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#C39B57" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 22V11M6 22V11M12 22v-9M12 2v6M9 5h6M3 11l9-4 9 4M4 22h16"/>
+                </svg>
+                
+                <h2 class="lugar-titulo">Misa</h2>
+                <p class="lugar-texto">IGLESIA NUESTRA</p>
+                <p class="lugar-texto">SEÑORA DE LOURDES</p>
+                <p class="lugar-texto">A LAS 4:00 P.M.</p>
+                
+                <!-- MAPA CORREGIDO -->
+                <div class="mapa-embed">
+                    <iframe src="https://maps.google.com/maps?width=100%25&amp;height=200&amp;hl=es&amp;q=Iglesia%20Nuestra%20Señora%20de%20Lourdes,%20Ecuador&amp;t=&amp;z=15&amp;ie=UTF8&amp;iwloc=B&amp;output=embed" loading="lazy" style="border:none; width:100%; height:200px;"></iframe>
+                </div>
+                
+                <a href="https://maps.app.goo.gl/7bQFh3F77qE2M6Jz5" target="_blank" class="btn-ruta">📍 Abrir en la app de Maps</a>
+            </div>
+
+            <!-- TARJETA DE LA FIESTA -->
+            <div class="lugar-card">
+                <svg class="icono-svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#C39B57" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/><path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2 1 2 1"/><path d="M2 21h20"/><path d="M7 8v2"/><path d="M12 8v2"/><path d="M17 8v2"/><path d="M7 4h.01"/><path d="M12 4h.01"/><path d="M17 4h.01"/>
+                </svg>
+                
+                <h2 class="lugar-titulo">Fiesta</h2>
+                <p class="lugar-texto">CENTRO MEDICO INTEGRAL</p>
+                <p class="lugar-texto">SALUD PARA TODOS</p>
+                <p class="lugar-texto">A LAS 7:00 P.M.</p>
+                
+                <!-- MAPA CORREGIDO -->
+                <div class="mapa-embed">
+                    <iframe src="https://maps.google.com/maps?width=100%25&amp;height=200&amp;hl=es&amp;q=Centro%20Medico%20Integral%20Salud%20Para%20Todos,%20Ecuador&amp;t=&amp;z=15&amp;ie=UTF8&amp;iwloc=B&amp;output=embed" loading="lazy" style="border:none; width:100%; height:200px;"></iframe>
+                </div>
+                
+                <a href="https://maps.app.goo.gl/KkmDP36x74SFChnP9" target="_blank" class="btn-ruta">📍 Abrir en la app de Maps</a>
+            </div>
+
+        </div>
+
+        <!-- CONTENEDOR DE LOS BOTONES -->
+        <div class="botones-container">
+            
+            <!-- Botón de WhatsApp (con el espacio corregido) -->
+            <a href="https://wa.me/593991408093?text=¡Hola!%20Confirmo%20mi%20asistencia%20al%20cumpleaños%20de%20Victoria%20Jheliany%20Bazurto" target="_blank" class="btn-principal">
+                 Confirmar Asistencia
+            </a>
+
+            <!-- Botón de OneDrive -->
+            <a href="https://1drv.ms/f/c/74a9da383f3e4366/IgBmduDTvB0wRp49zJGvwDq3AcBUVeW_93II-ZNtdYBD3Go?e=jYypNK" target="_blank" class="btn-principal btn-onedrive">
+                📸 Subir/Ver Fotitos
+            </a>
+            
+        </div>
+
+</div>
+
+    </div>
+        <!-- MÚSICA -->
+    <audio id="miMusica" loop autoplay>
+        <!-- PON AQUÍ TU CANCIÓN -->
+        <source src="cancion.mp3" type="audio/mpeg">
+    </audio>
+    
+    <!-- BOTÓN DE MÚSICA -->
+    <button class="btn-musica" onclick="toggleMusica()" id="btnPlay">🎵 Activar Música</button>
+
+    <!-- SCRIPT CON EL TRUCO DE AUTOPLAY -->
+    <script>
+        var musica = document.getElementById("miMusica");
+        var boton = document.getElementById("btnPlay");
+
+        // 1. Intentar reproducir apenas cargue la página
+        window.addEventListener('load', function() {
+            var promesa = musica.play();
+            if (promesa !== undefined) {
+                promesa.then(_ => {
+                    // ¡El autoplay funcionó! Cambiamos el texto del botón
+                    boton.innerHTML = "⏸️ Pausar Música";
+                }).catch(error => {
+                    // El navegador bloqueó el autoplay (comportamiento normal)
+                    boton.innerHTML = "🎵 Activar Música";
+                });
+            }
+        });
+
+        // 2. TRUCO: Si el autoplay falló, iniciar la música con el PRIMER toque en la pantalla
+        document.body.addEventListener('click', function() {
+            if (musica.paused) {
+                musica.play();
+                boton.innerHTML = "⏸️ Pausar Música";
+            }
+        }, { once: true }); // El "once: true" asegura que este truco de pantalla completa solo pase la primera vez
+
+        // 3. Función normal del botón para pausar/activar cuando quieran
+        function toggleMusica() {
+            if (musica.paused) {
+                musica.play();
+                boton.innerHTML = "⏸️ Pausar Música";
+            } else {
+                musica.pause();
+                boton.innerHTML = "🎵 Activar Música";
+            }
+        }
+    </script>
+    </script>
+</body>
+</html>
